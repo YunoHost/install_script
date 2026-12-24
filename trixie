@@ -292,11 +292,6 @@ function apt_install() {
 
 function check_assertions()
 {
-    if [[ $DISTRIB == "stable" ]]; then
-        error "Only unstable and testing branches are supported for Trixie right now. We ABSOLUTELY DISCOURAGE using YunoHost Trixie in any sort of production setup right now UNLESS YOU ARE A POWER-USER. Everything is in BETA STAGE ONLY."
-        return 1
-    fi
-
     # Forbid people from installing on Ubuntu or Linux mint ...
     if [[ -f "/etc/lsb-release" ]]; then
         if grep -q -i "Ubuntu\|Mint" /etc/lsb-release; then
